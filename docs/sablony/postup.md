@@ -13,6 +13,7 @@ Nevysvětlujte teorii – odkažte na stránku typu vysvětlení.
 -->
 
 # Jak …
+
 Tento postup popisuje, jak … .
 
 ## Předpoklady

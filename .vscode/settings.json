@@ -18,9 +18,18 @@
     // a hlídá ho markdownlint (pravidlo MD007)
     "editor.tabSize": 4,
     "editor.insertSpaces": true,
-    "editor.detectIndentation": false
+    "editor.detectIndentation": false,
+    // Formátování (Shift+Alt+F) podle markdownlintu – stejná pravidla jako kontrola v CI.
+    // Zarovnání tabulek: pravý klik → Format Document With… → Markdown All in One
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
+    // Při uložení opravit vše, co markdownlint umí opravit sám
+    "editor.codeActionsOnSave": {
+      "source.fixAll.markdownlint": "explicit"
+    }
   },
 
   // Markdown All in One: Tab ve vnořeném seznamu odsadí podle editor.tabSize (4 mezery)
-  "markdown.extension.list.indentationSize": "inherit"
+  "markdown.extension.list.indentationSize": "inherit",
+  // Markdown All in One: číslované seznamy 1. 1. 1. – stejně jako linter (pravidlo MD029)
+  "markdown.extension.orderedList.marker": "one"
 }
