@@ -1,0 +1,15 @@
+{
+  "recommendations": [
+    "yzhang.markdown-all-in-one",
+    "EditorConfig.EditorConfig",
+    "DavidAnson.vscode-markdownlint",
+    "bierner.markdown-mermaid",
+    "yahyabatulu.vscode-markdown-alert",
+    "bierner.markdown-footnotes",
+    "bierner.markdown-checkbox",
+    "streetsidesoftware.code-spell-checker",
+    "streetsidesoftware.code-spell-checker-czech",
+    "hediet.vscode-drawio",
+    "pomdtr.excalidraw-editor"
+  ]
+}

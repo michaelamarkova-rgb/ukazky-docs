@@ -1,0 +1,29 @@
+// Pravidla markdownlintu pro celý repozitář (prezentace/ má vlastní výjimky).
+// Stejný soubor jako na slajdu „markdownlint: jednotný styl“ v prezentaci.
+{
+  "default": true,
+
+  // Vnořené seznamy 4 mezerami – vyžaduje je Python-Markdown (MkDocs, Zensical).
+  "MD007": { "indent": 4 },
+
+  // Délku řádku nehlídáme – píšeme jednu větu na řádek.
+  "MD013": false,
+
+  // HTML jen tam, kde Markdown nestačí.
+  "MD033": {
+    "allowed_elements": ["details", "summary", "kbd", "br", "sub", "sup", "img", "b"]
+  },
+
+  // Titulek ve front matter není druhý nadpis H1 – název stránky je v obou.
+  "MD025": { "front_matter_title": "" },
+  "MD041": { "front_matter_title": "" },
+
+  // Seznamy číslujeme všude jedničkou (1. 1. 1.), čísla doplní vykreslení.
+  "MD029": { "style": "one" },
+
+  // Kód v blocích vždy s jazykem.
+  "MD040": true,
+
+  // Upozornění > [!NOTE] a > [!TIP] mohou jít hned po sobě.
+  "MD028": false
+}

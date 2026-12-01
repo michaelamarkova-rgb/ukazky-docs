@@ -1,0 +1,65 @@
+# Konfigurace webu dokumentace pro Zensical (https://zensical.org).
+# Náhled: zensical serve  ·  Build: zensical build  (výstup ve složce site/)
+# Na GitHub Pages web zveřejní workflow .github/workflows/docs.yml.
+
+[project]
+site_name = "Ukázková dokumentace"
+site_description = "Ukázky Markdownu a šablony dokumentace z workshopu"
+site_url = "https://michaelamarkova-rgb.github.io/ukazky-docs/"
+docs_dir = "docs"
+
+# Odkaz na repozitář a tlačítko „Upravit“ u každé stránky:
+# otevře soubor ve webovém editoru GitHubu, změna jde přes pull request.
+repo_url = "https://github.com/michaelamarkova-rgb/ukazky-docs"
+edit_uri = "edit/main/docs/"
+
+# Stránky jako ukazky/pokrocile.html (ne ukazky/pokrocile/) – relativní cesty
+# v HTML (např. <img src="obrazky/…">) pak fungují stejně jako v repozitáři.
+use_directory_urls = false
+
+# Matematika ($…$) přes KaTeX – viz docs/javascripts/katex.js
+extra_javascript = [
+  "javascripts/katex.js",
+  "https://unpkg.com/katex@0/dist/katex.min.js",
+  "https://unpkg.com/katex@0/dist/contrib/auto-render.min.js",
+]
+extra_css = ["https://unpkg.com/katex@0/dist/katex.min.css"]
+
+[project.theme]
+language = "cs"
+features = [
+  "navigation.sections",   # sekce v levém menu podle složek
+  "navigation.indexes",    # index.md složky = úvodní stránka sekce
+  "navigation.top",        # tlačítko „nahoru“
+  "search.highlight",      # zvýraznění hledaného výrazu
+  "content.code.copy",     # tlačítko pro kopírování kódu
+  "content.action.edit",   # tlačítko „Upravit tuto stránku“
+  "content.action.view",   # tlačítko „Zobrazit zdroj“
+]
+
+# Navigace se skládá automaticky ze složek.
+# Pro vlastní pořadí stránek ji vypište ručně v nastavení nav.
+
+[project.markdown_extensions]
+# Kotvy nadpisů s odkazem; slugify zachová diakritiku (#nastavení-práv) jako GitHub a VS Code
+toc.permalink = true
+toc.slugify.object = "pymdownx.slugs.slugify"
+toc.slugify.kwds.case = "lower"
+
+tables = {}
+footnotes = {}                         # poznámky pod čarou [^1]
+attr_list = {}
+md_in_html = {}                        # Markdown uvnitř <details markdown="1">
+admonition = {}
+pymdownx.details = {}                # rozbalovací sekce
+pymdownx.tilde = {}                  # ~~přeškrtnutí~~
+pymdownx.inlinehilite = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.tasklist.custom_checkbox = true    # seznamy úkolů - [ ]
+pymdownx.arithmatex.generic = true          # matematika $…$
+pymdownx.quotes.callouts = true             # upozornění > [!NOTE] jako na GitHubu
+
+# Bloky kódu + diagramy Mermaid (```mermaid)
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

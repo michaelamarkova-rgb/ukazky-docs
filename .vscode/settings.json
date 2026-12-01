@@ -1,0 +1,26 @@
+{
+  // Při přesunu souboru opravit odkazy, které na něj vedou
+  "markdown.updateLinksOnFileMove.enabled": "always",
+  // Hlásit rozbité odkazy a kotvy
+  "markdown.validate.enabled": true,
+
+  // Vložený obrázek (Ctrl+V nebo přetažení) uložit do složky obrazky/ vedle dokumentu.
+  // Název: <dokument>-<původní název>, např. docs/ukazky/obrazky/pokrocile-image.png
+  "markdown.copyFiles.destination": {
+    "**/*.md": "${documentDirName}/obrazky/${documentBaseName}-${fileName}"
+  },
+  // Když soubor se stejným názvem existuje, přidat číslo (image-1.png), nepřepisovat
+  "markdown.copyFiles.overwriteBehavior": "nameIncrementally",
+
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    // Odsazení 4 mezerami – vyžaduje ho Python-Markdown (Zensical, MkDocs)
+    // a hlídá ho markdownlint (pravidlo MD007)
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false
+  },
+
+  // Markdown All in One: Tab ve vnořeném seznamu odsadí podle editor.tabSize (4 mezery)
+  "markdown.extension.list.indentationSize": "inherit"
+}

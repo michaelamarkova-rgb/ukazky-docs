@@ -1,0 +1,3 @@
+# Výstup buildu webu a cache Zensicalu
+site/
+.cache/

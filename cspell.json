@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en,cs",
+  "import": ["@cspell/dict-cs-cz/cspell-ext.json"],
+  "ignorePaths": ["node_modules", "site", "**/*.svg"],
+  "words": [
+    "Diátaxis",
+    "distraktor",
+    "distraktory",
+    "Exportér",
+    "kebab",
+    "markdownlint",
+    "Marp",
+    "Mermaid",
+    "runbook",
+    "runbooky",
+    "Zensical"
+  ]
+}

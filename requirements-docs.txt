@@ -1,0 +1,2 @@
+# Závislosti pro web dokumentace: pip install -r requirements-docs.txt
+zensical

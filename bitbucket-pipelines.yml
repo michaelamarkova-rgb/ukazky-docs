@@ -1,0 +1,34 @@
+# Ukázka CI pro dokumentaci v Bitbucket Pipelines.
+# V reálném repozitáři patří tento soubor do kořene repozitáře.
+
+definitions:
+  steps:
+    - step: &kontrola
+        name: Kontrola dokumentace
+        image: node:22
+        script:
+          - npx --yes markdownlint-cli2 "docs/**/*.md"
+          - npx --yes -p cspell -p @cspell/dict-cs-cz cspell --no-progress "docs/**/*.md"
+
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          <<: *kontrola
+          condition:
+            changesets:
+              includePaths:
+                - "docs/**"
+
+  branches:
+    master:
+      - step: *kontrola
+      - step:
+          name: Build webu dokumentace
+          image: python:3.12
+          script:
+            - pip install -r requirements-docs.txt
+            - zensical build --clean
+          artifacts:
+            - site/**
+      # - step: nasazení složky site/ na zvolený hosting (Azure Static Web Apps, interní server…)
