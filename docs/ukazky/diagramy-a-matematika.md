@@ -19,6 +19,12 @@ Verzují se a diffují stejně jako kód – žádné screenshoty ani soubory `.
 > Ten je ale čitelný i jako text.
 > Ve VS Code je vykreslí rozšíření *Markdown Preview Mermaid Support*, na webu dokumentace se vykreslí samy.
 
+> [!TIP]
+> Na webu jde každý diagram zvětšit: klikněte na něj (nebo na **⛶ Zvětšit**),
+> kolečkem myši přibližujte, tažením posouvejte, <kbd>Esc</kbd> okno zavře.
+> Diagram s mnoha prvky v řadě je přesto čitelnější, když ho otočíte shora dolů (`flowchart TD`)
+> nebo rozdělíte na dva menší.
+
 ## Obsah
 
 - [Vývojový diagram](#vývojový-diagram)

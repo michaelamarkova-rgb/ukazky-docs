@@ -18,12 +18,20 @@ edit_uri = "edit/main/docs/"
 use_directory_urls = false
 
 # Matematika ($…$) přes KaTeX – viz docs/javascripts/katex.js
+# Diagramy Mermaid, které jdou zvětšit (klik → celá obrazovka, kolečko = zoom)
+#   – viz docs/javascripts/mermaid-zoom.js; knihovny musí být před skriptem
 extra_javascript = [
   "javascripts/katex.js",
   "https://unpkg.com/katex@0/dist/katex.min.js",
   "https://unpkg.com/katex@0/dist/contrib/auto-render.min.js",
+  "https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js",
+  "https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js",
+  "javascripts/mermaid-zoom.js",
 ]
-extra_css = ["https://unpkg.com/katex@0/dist/katex.min.css"]
+extra_css = [
+  "https://unpkg.com/katex@0/dist/katex.min.css",
+  "stylesheets/mermaid-zoom.css",
+]
 
 [project.theme]
 language = "cs"
@@ -60,6 +68,8 @@ pymdownx.arithmatex.generic = true          # matematika $…$
 pymdownx.quotes.callouts = true             # upozornění > [!NOTE] jako na GitHubu
 
 # Bloky kódu + diagramy Mermaid (```mermaid)
+# Třída „mermaid-zoom“ místo „mermaid“: diagramy nevykresluje vestavěná podpora Zensicalu
+# (tu nejde zvětšit), ale náš skript docs/javascripts/mermaid-zoom.js.
 pymdownx.superfences.custom_fences = [
-  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+  { name = "mermaid", class = "mermaid-zoom", format = "pymdownx.superfences.fence_code_format" },
 ]

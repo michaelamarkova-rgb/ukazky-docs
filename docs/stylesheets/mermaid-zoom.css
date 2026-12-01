@@ -1,0 +1,98 @@
+/* Diagramy Mermaid se zvětšením – patří k javascripts/mermaid-zoom.js */
+
+.diagram {
+  position: relative;
+  margin: 1em 0;
+  padding-top: 1.8rem;   /* místo pro tlačítko „Zvětšit“, aby nezakrývalo diagram */
+  text-align: center;
+}
+
+.diagram__obsah {
+  cursor: zoom-in;
+}
+
+.diagram__obsah svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram__zvetsit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light, #555);
+  background: var(--md-default-bg-color, #fff);
+  border: 1px solid var(--md-default-fg-color--lightest, #ccc);
+  border-radius: 0.2rem;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.diagram:hover .diagram__zvetsit,
+.diagram__zvetsit:focus-visible {
+  opacity: 1;
+}
+
+/* Okno přes celou obrazovku */
+.diagram-dialog {
+  width: 95vw;
+  height: 92vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  border-radius: 0.4rem;
+  background: var(--md-default-bg-color, #fff);
+  color: var(--md-default-fg-color, #222);
+}
+
+.diagram-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.diagram-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.diagram-dialog__lista {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest, #ddd);
+}
+
+.diagram-dialog__lista span {
+  flex: 1;
+  color: var(--md-default-fg-color--light, #666);
+}
+
+.diagram-dialog__lista button {
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--md-default-fg-color--lightest, #ccc);
+  border-radius: 0.2rem;
+  cursor: pointer;
+}
+
+.diagram-dialog__plocha {
+  flex: 1;
+  min-height: 0;
+  cursor: grab;
+}
+
+.diagram-dialog__plocha:active {
+  cursor: grabbing;
+}
+
+.diagram-dialog__plocha svg {
+  width: 100%;
+  height: 100%;
+}
