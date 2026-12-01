@@ -1,4 +1,4 @@
-/* Diagramy Mermaid se zvětšením – patří k javascripts/mermaid-zoom.js */
+/* Zvětšování diagramů Mermaid a obrázků – patří k javascripts/zvetsovani.js */
 
 .diagram {
   position: relative;
@@ -95,4 +95,9 @@
 .diagram-dialog__plocha svg {
   width: 100%;
   height: 100%;
+}
+
+/* Obrázky v obsahu, které jdou kliknutím zvětšit */
+img.zvetsitelny {
+  cursor: zoom-in;
 }

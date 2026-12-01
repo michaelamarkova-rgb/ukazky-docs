@@ -167,6 +167,8 @@ Text s [referenčním odkazem][commonmark] – adresa je na konci odstavce.
 - Obrázky ukládejte do složky `obrazky/` vedle dokumentu.
 - Text v hranatých závorkách je **alternativní text** – popište, co obrázek sděluje.
 - Velikost obrázku Markdown neumí, viz [HTML s mírou](pokrocile.md#html-s-mírou).
+- Na webu jde každý obrázek zvětšit kliknutím – přes celou obrazovku, s přibližováním kolečkem myši.
+  Obrázek, který zvětšovat nechcete (např. logo), označte atributem `data-bez-zvetseni` v HTML značce `<img>`.
 
 ## Kód
 
