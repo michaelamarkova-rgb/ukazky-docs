@@ -164,7 +164,7 @@ Když diagram v Mermaidu nestačí, použijte formát, který je **zároveň obr
 | `schema.excalidraw.svg` | *Excalidraw* | Běžný obrázek SVG |
 
 ```markdown
-![Architektura exportu](obrazky/architektura-exportu.drawio.svg)
+![Architektura exportu](media/architektura-exportu.drawio.svg)
 ```
 
 Soubor se v dokumentu zobrazí jako obyčejný obrázek a po otevření ve VS Code se dá dál kreslit.

@@ -4,10 +4,10 @@
   // Hlásit rozbité odkazy a kotvy
   "markdown.validate.enabled": true,
 
-  // Vložený obrázek (Ctrl+V nebo přetažení) uložit do složky obrazky/ vedle dokumentu.
-  // Název: <dokument>-<původní název>, např. docs/ukazky/obrazky/pokrocile-image.png
+  // Vložený obrázek (Ctrl+V nebo přetažení) uložit do složky media/ vedle dokumentu.
+  // Název: <dokument>-<původní název>, např. docs/ukazky/media/pokrocile-image.png
   "markdown.copyFiles.destination": {
-    "**/*.md": "${documentDirName}/obrazky/${documentBaseName}-${fileName}"
+    "**/*.md": "${documentDirName}/media/${documentBaseName}-${fileName}"
   },
   // Když soubor se stejným názvem existuje, přidat číslo (image-1.png), nepřepisovat
   "markdown.copyFiles.overwriteBehavior": "nameIncrementally",

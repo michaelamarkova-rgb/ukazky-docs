@@ -181,7 +181,7 @@ Zkopírujte <kbd>Ctrl</kbd>+<kbd>C</kbd>, vložte <kbd>Ctrl</kbd>+<kbd>V</kbd>.
 
 Vzorec vody je H<sub>2</sub>O, kilo je 10<sup>3</sup>.
 
-<img src="obrazky/docs-as-code.svg" alt="Schéma procesu docs-as-code" width="400">
+<img src="media/docs-as-code.svg" alt="Schéma procesu docs-as-code" width="400">
 
 První řádek<br>druhý řádek v buňce tabulky
 ```
@@ -190,7 +190,7 @@ Zkopírujte <kbd>Ctrl</kbd>+<kbd>C</kbd>, vložte <kbd>Ctrl</kbd>+<kbd>V</kbd>.
 
 Vzorec vody je H<sub>2</sub>O, kilo je 10<sup>3</sup>.
 
-<img src="obrazky/docs-as-code.svg" alt="Schéma procesu docs-as-code" width="400">
+<img src="media/docs-as-code.svg" alt="Schéma procesu docs-as-code" width="400">
 
 | ✅ V pořádku | ❌ Raději ne |
 | --- | --- |

@@ -14,7 +14,7 @@ repo_url = "https://github.com/michaelamarkova-rgb/ukazky-docs"
 edit_uri = "edit/main/docs/"
 
 # Stránky jako ukazky/pokrocile.html (ne ukazky/pokrocile/) – relativní cesty
-# v HTML (např. <img src="obrazky/…">) pak fungují stejně jako v repozitáři.
+# v HTML (např. <img src="media/…">) pak fungují stejně jako v repozitáři.
 use_directory_urls = false
 
 # Matematika ($…$) přes KaTeX – viz docs/javascripts/katex.js

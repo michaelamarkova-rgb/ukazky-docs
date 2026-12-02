@@ -159,12 +159,12 @@ Text s [referenčním odkazem][commonmark] – adresa je na konci odstavce.
 ## Obrázky
 
 ```markdown
-![Schéma: změna kódu jde přes pull request a review až na web dokumentace](obrazky/docs-as-code.svg)
+![Schéma: změna kódu jde přes pull request a review až na web dokumentace](media/docs-as-code.svg)
 ```
 
-![Schéma: změna kódu jde přes pull request a review až na web dokumentace](obrazky/docs-as-code.svg)
+![Schéma: změna kódu jde přes pull request a review až na web dokumentace](media/docs-as-code.svg)
 
-- Obrázky ukládejte do složky `obrazky/` vedle dokumentu.
+- Obrázky ukládejte do složky `media/` vedle dokumentu.
 - Text v hranatých závorkách je **alternativní text** – popište, co obrázek sděluje.
 - Velikost obrázku Markdown neumí, viz [HTML s mírou](pokrocile.md#html-s-mírou).
 - Na webu jde každý obrázek zvětšit kliknutím – přes celou obrazovku, s přibližováním kolečkem myši.

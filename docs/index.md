@@ -32,7 +32,7 @@ docs/
 ├── prispivani.md          ← pravidla psaní
 ├── slovnik.md             ← pojmy
 ├── ukazky/                ← ukázky syntaxe
-│   └── obrazky/
+│   └── media/
 ├── sablony/               ← šablony stránek
 ├── adr/                   ← rozhodnutí
 └── javascripts/           ← skripty pro web dokumentace (matematika)

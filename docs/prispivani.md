@@ -110,14 +110,14 @@ Podrobnosti viz [Práva](../prava-a-kategorie/prava.md#výjimky-admina).
 
 ## Obrázky
 
-- Ukládejte je do složky `obrazky/` vedle dokumentu.
+- Ukládejte je do složky `media/` vedle dokumentu.
 - Vždy vyplňte **alternativní text**.
 - Screenshoty ořízněte na podstatnou část a zmenšete.
 - Diagramy pište v Mermaidu, složitější kreslete jako `.drawio.svg` – viz [Diagramy](ukazky/diagramy-a-matematika.md).
 
 > [!TIP]
 > Obrázek ze schránky vložíte do dokumentu ve VS Code přes <kbd>Ctrl</kbd>+<kbd>V</kbd>.
-> VS Code soubor uloží do složky `obrazky/` vedle dokumentu a vloží na něj odkaz
+> VS Code soubor uloží do složky `media/` vedle dokumentu a vloží na něj odkaz
 > (nastavení `markdown.copyFiles.destination` v `.vscode/settings.json`).
 > Obrázek pak přejmenujte na něco popisného a doplňte alternativní text.
 
