@@ -13,22 +13,29 @@
 
   // ---------- Diagramy Mermaid ----------
 
+  // Světlý / tmavý režim webu (atribut data-md-color-scheme: "default" nebo "slate")
   function motiv() {
-    const schema = document.body && document.body.getAttribute("data-md-color-scheme");
+    const prvek = document.querySelector("[data-md-color-scheme]");
+    const schema = prvek && prvek.getAttribute("data-md-color-scheme");
     return schema === "slate" ? "dark" : "default";
   }
 
-  async function vykresliDiagramy() {
-    const bloky = document.querySelectorAll("pre.mermaid-zoom");
+  // prekreslit = true: znovu vykreslí i hotové diagramy (po přepnutí světlý ↔ tmavý režim)
+  async function vykresliDiagramy(prekreslit) {
+    const bloky = [...document.querySelectorAll("pre.mermaid-zoom")];
+    if (prekreslit) bloky.push(...document.querySelectorAll("figure.diagram"));
     if (!bloky.length || !window.mermaid) return;
 
     mermaid.initialize({ startOnLoad: false, theme: motiv(), securityLevel: "strict" });
 
-    for (const pre of bloky) {
+    for (const blok of bloky) {
+      // Zdroj diagramu: text v <pre>, u hotového diagramu uložený v data-zdroj
+      const zdroj = blok.matches("pre") ? blok.textContent : blok.dataset.zdroj;
       const obal = document.createElement("figure");
       obal.className = "diagram";
+      obal.dataset.zdroj = zdroj;
       try {
-        const { svg } = await mermaid.render("diagram-" + ++poradi, pre.textContent);
+        const { svg } = await mermaid.render("diagram-" + ++poradi, zdroj);
         obal.innerHTML = '<div class="diagram__obsah" title="Kliknutím zvětšíte">' + svg + "</div>";
       } catch (chyba) {
         // Chybný diagram: necháme zdrojový text, ať je vidět, co je špatně
@@ -49,7 +56,24 @@
       tlacitko.addEventListener("click", otevri);
       obal.querySelector(".diagram__obsah").addEventListener("click", otevri);
 
-      pre.replaceWith(obal);
+      blok.replaceWith(obal);
+    }
+  }
+
+  // Po přepnutí světlého / tmavého režimu diagramy překreslit v barvách nového režimu
+  let posledniMotiv = null;
+  function sledujPrepinaniRezimu() {
+    if (posledniMotiv !== null) return;   // sledujeme jen jednou
+    posledniMotiv = motiv();
+    const sledovani = new MutationObserver(() => {
+      const novy = motiv();
+      if (novy !== posledniMotiv) {
+        posledniMotiv = novy;
+        vykresliDiagramy(true);
+      }
+    });
+    for (const prvek of [document.documentElement, document.body]) {
+      if (prvek) sledovani.observe(prvek, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
     }
   }
 
@@ -141,8 +165,9 @@
   // ---------- Spuštění ----------
 
   function priprav() {
-    vykresliDiagramy();
+    vykresliDiagramy(false);
     pripravObrazky();
+    sledujPrepinaniRezimu();
   }
 
   // Zensical (stejně jako Material for MkDocs) ohlašuje každou načtenou stránku přes document$

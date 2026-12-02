@@ -13,6 +13,35 @@ docs_dir = "docs"
 repo_url = "https://github.com/michaelamarkova-rgb/ukazky-docs"
 edit_uri = "edit/main/docs/"
 
+# Menu webu. Bez něj se skládá ze jmen složek (bez diakritiky: „Sablony“, „Ukazky“),
+# takže ho vypisujeme ručně – s českými názvy a vlastním pořadím.
+# Novou stránku je potřeba sem přidat, jinak v menu nebude (najde ji jen vyhledávání).
+# První položka sekce (index.md) je její úvodní stránka (funkce navigation.indexes).
+nav = [
+  { "Úvod" = "index.md" },
+  { "Ukázky syntaxe" = [
+    "ukazky/index.md",
+    { "Základy" = "ukazky/zaklady.md" },
+    { "Pokročilé funkce" = "ukazky/pokrocile.md" },
+    { "Diagramy a matematika" = "ukazky/diagramy-a-matematika.md" },
+  ] },
+  { "Šablony" = [
+    "sablony/index.md",
+    { "Návod" = "sablony/navod.md" },
+    { "Postup" = "sablony/postup.md" },
+    { "Reference" = "sablony/reference.md" },
+    { "Vysvětlení" = "sablony/vysvetleni.md" },
+    { "Popis funkce" = "sablony/funkce.md" },
+    { "Runbook" = "sablony/runbook.md" },
+    { "Rozhodnutí (ADR)" = "sablony/adr.md" },
+  ] },
+  { "Rozhodnutí (ADR)" = [
+    "adr/index.md",
+    { "0001: Dokumentace v Markdownu" = "adr/0001-dokumentace-v-markdownu.md" },
+  ] },
+  { "Jak přispívat" = "prispivani.md" },
+]
+
 # Stránky jako ukazky/pokrocile.html (ne ukazky/pokrocile/) – relativní cesty
 # v HTML (např. <img src="media/…">) pak fungují stejně jako v repozitáři.
 use_directory_urls = false
@@ -45,8 +74,28 @@ features = [
   "content.action.view",   # tlačítko „Zobrazit zdroj“
 ]
 
-# Navigace se skládá automaticky ze složek.
-# Pro vlastní pořadí stránek ji vypište ručně v nastavení nav.
+# Světlý / tmavý režim s přepínačem v hlavičce.
+# Výchozí je „podle systému“; přepínač cyklí: systém → světlý → tmavý.
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Přepnout na světlý režim"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "indigo"
+toggle.icon = "lucide/sun"
+toggle.name = "Přepnout na tmavý režim"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "indigo"
+toggle.icon = "lucide/moon"
+toggle.name = "Přepnout na režim podle systému"
 
 [project.markdown_extensions]
 # Kotvy nadpisů s odkazem; slugify zachová diakritiku (#nastavení-práv) jako GitHub a VS Code
@@ -66,6 +115,9 @@ pymdownx.highlight.anchor_linenums = true
 pymdownx.tasklist.custom_checkbox = true    # seznamy úkolů - [ ]
 pymdownx.arithmatex.generic = true          # matematika $…$
 pymdownx.quotes.callouts = true             # upozornění > [!NOTE] jako na GitHubu
+# Zpětné lomítko na konci řádku = zalomení řádku (<br>), stejně jako v CommonMarku a na GitHubu.
+# Python-Markdown to sám neumí a lomítko by zobrazil jako text.
+pymdownx.escapeall.hardbreak = true
 
 # Bloky kódu + diagramy Mermaid (```mermaid)
 # Třída „mermaid-zoom“ místo „mermaid“: diagramy nevykresluje vestavěná podpora Zensicalu

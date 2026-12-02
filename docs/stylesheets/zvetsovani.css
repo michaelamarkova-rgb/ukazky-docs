@@ -1,7 +1,13 @@
 /* Zvětšování diagramů Mermaid a obrázků – patří k javascripts/zvetsovani.js */
 
-.diagram {
+/* Téma dává každému <figure> šířku „fit-content“. SVG s width="100%" uvnitř pak nemá
+   z čeho počítat a prohlížeč ho zmenší na výchozích 300 px. Diagramu proto dáme celou šířku. */
+.diagram,
+.md-typeset figure.diagram {
+  display: block;
   position: relative;
+  width: 100%;
+  max-width: 100%;
   margin: 1em 0;
   padding-top: 1.8rem;   /* místo pro tlačítko „Zvětšit“, aby nezakrývalo diagram */
   text-align: center;

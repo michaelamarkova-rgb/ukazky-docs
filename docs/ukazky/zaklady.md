@@ -74,6 +74,8 @@ pomocí zpětného lomítka na konci.
 > [!WARNING]
 > Zalomení lze udělat i **dvěma mezerami na konci řádku**, ale ty nejsou vidět a editory je rády mažou.
 > Používejte zpětné lomítko.
+> Pozor, není to všude samozřejmost: Python-Markdown (Zensical, MkDocs) ho sám nezná,
+> na tomto webu ho zapíná rozšíření `pymdownx.escapeall` (volba `hardbreak`) v `zensical.toml`.
 
 ## Seznamy
 
