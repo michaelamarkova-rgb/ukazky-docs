@@ -4,6 +4,8 @@ description: Diagramy jako text v Mermaidu, vzorce v LaTeXu a editovateln√© obr√
 owner: tym-dokumentace
 last_reviewed: 2026-11-25
 tags: [ukazky, diagramy, mermaid]
+created: "2026-12-01"
+updated: "2026-12-03"
 ---
 
 # Diagramy a matematika

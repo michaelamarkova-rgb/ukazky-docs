@@ -4,6 +4,8 @@ description: Přehled ukázek Markdownu od základů po diagramy
 owner: tym-dokumentace
 last_reviewed: 2026-11-25
 tags: [ukazky]
+created: "2026-12-01"
+updated: "2026-12-03"
 ---
 
 # Ukázky syntaxe

@@ -1,0 +1,30 @@
+{#-
+  Rozšíření šablony Zensicalu (custom_dir = "overrides" v zensical.toml).
+  Pod obsah každé stránky přidá datum vytvoření a poslední úpravy z front matter
+  (created / updated – doplňuje je git hook .githooks/pre-commit).
+  Data jsou ve tvaru "RRRR-MM-DD", tady se zobrazí česky jako „3. 12. 2026“.
+-#}
+{% extends "base.html" %}
+
+{% macro cesky_datum(datum) -%}
+  {%- set d = datum | string -%}
+  {%- if d | length >= 10 -%}
+    {{ d[8:10] | int }}. {{ d[5:7] | int }}. {{ d[0:4] }}
+  {%- else -%}
+    {{ d }}
+  {%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+  {{ super() }}
+  {% if page and page.meta and (page.meta.created or page.meta.updated) %}
+    <aside class="datumy-stranky">
+      {% if page.meta.created %}
+        <span>Vytvořeno {{ cesky_datum(page.meta.created) }}</span>
+      {% endif %}
+      {% if page.meta.updated %}
+        <span>Naposledy upraveno {{ cesky_datum(page.meta.updated) }}</span>
+      {% endif %}
+    </aside>
+  {% endif %}
+{% endblock %}

@@ -4,6 +4,8 @@ description: Seznamy úkolů, poznámky pod čarou, rozbalovací sekce, upozorn�
 owner: tym-dokumentace
 last_reviewed: 2026-11-25
 tags: [ukazky, syntaxe]
+created: "2026-12-01"
+updated: "2026-12-03"
 ---
 
 # Pokročilé funkce Markdownu
@@ -145,6 +147,7 @@ Pět typů, každý má svůj význam:
 
 Kde se upozornění nevykreslí (např. Bitbucket), zobrazí se jako obyčejná citace s textem `[!NOTE]` – pořád čitelné.
 Na webu dokumentace je zapíná rozšíření `pymdownx.quotes` (volba `callouts`) v `zensical.toml`.
+Zensical sám nastyluje jen NOTE, TIP a WARNING – české nadpisy a vzhled pro IMPORTANT (fialový) a CAUTION (červený) doplňuje skript `docs/javascripts/upozorneni.js`.
 
 ## Kotvy a obsah stránky
 

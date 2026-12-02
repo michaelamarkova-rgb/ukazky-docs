@@ -4,6 +4,8 @@ description: Rozcestník ukázek a šablon k workshopu o Markdownu
 owner: tym-dokumentace
 last_reviewed: 2026-11-25
 tags: [rozcestnik]
+created: "2026-12-01"
+updated: "2026-12-03"
 ---
 
 # Ukázková dokumentace

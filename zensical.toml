@@ -56,14 +56,18 @@ extra_javascript = [
   "https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js",
   "https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js",
   "javascripts/zvetsovani.js",
+  "javascripts/upozorneni.js",   # české nadpisy a vzhled upozornění > [!NOTE] …
 ]
 extra_css = [
   "https://unpkg.com/katex@0/dist/katex.min.css",
   "stylesheets/zvetsovani.css",
+  "stylesheets/stranka.css",
 ]
 
 [project.theme]
 language = "cs"
+# Vlastní úpravy šablon – overrides/main.html přidává pod stránku datum vytvoření a úpravy
+custom_dir = "overrides"
 features = [
   "navigation.sections",   # sekce v levém menu podle složek
   "navigation.indexes",    # index.md složky = úvodní stránka sekce
@@ -96,6 +100,15 @@ primary = "indigo"
 accent = "indigo"
 toggle.icon = "lucide/moon"
 toggle.name = "Přepnout na režim podle systému"
+
+# Ikony upozornění – podobné jako na GitHubu.
+# IMPORTANT používá vzhled „example“ a CAUTION vzhled „danger“ (viz docs/javascripts/upozorneni.js).
+[project.theme.icon.admonition]
+note = "lucide/info"
+tip = "lucide/lightbulb"
+example = "lucide/message-square-warning"
+warning = "lucide/triangle-alert"
+danger = "lucide/octagon-alert"
 
 [project.markdown_extensions]
 # Kotvy nadpisů s odkazem; slugify zachová diakritiku (#nastavení-práv) jako GitHub a VS Code

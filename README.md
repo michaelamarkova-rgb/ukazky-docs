@@ -16,6 +16,12 @@ Web staví [Zensical](https://zensical.org) a po každé změně ho zveřejní n
 
 ## Jak začít
 
+1. Zapněte git hook, který do front matter doplňuje datum vytvoření a úpravy stránek (jednou po naklonování):
+
+    ```bash
+    git config core.hooksPath .githooks
+    ```
+
 1. Otevřete složku ve VS Code a nainstalujte doporučená rozšíření.
 1. Projděte [ukázky syntaxe](docs/ukazky/index.md) s náhledem vedle textu (<kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>V</kbd>).
 1. Novou stránku začněte ze [šablony](docs/sablony/index.md).

@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Doplní do front matter dokumentů v docs/ datum vytvoření a poslední úpravy:
+#
+#   created: "2026-12-03"   – nastaví se jen jednou (datum prvního commitu souboru, jinak dnešek)
+#   updated: "2026-12-03"   – přepíše se při každém commitu, který soubor mění
+#
+# Zapnutí v repozitáři (jednou po naklonování):
+#   git config core.hooksPath .githooks
+#
+# Ruční doplnění do všech dokumentů najednou (updated = datum posledního commitu):
+#   bash .githooks/pre-commit --vse
+#
+# Šablony (docs/sablony/) se vynechávají – při kopírování šablony by se přeneslo i její datum.
+
+set -euo pipefail
+
+dnes=$(date +%Y-%m-%d)
+
+# Upraví front matter jednoho souboru. $1 = soubor, $2 = hodnota pro updated
+doplnit_data() {
+    local soubor=$1 upraveno=$2 vytvoreno
+    vytvoreno=$(git log --diff-filter=A --follow --format=%as -- "$soubor" 2>/dev/null | tail -n 1)
+    vytvoreno=${vytvoreno:-$dnes}
+
+    if [ "$(head -n 1 "$soubor" | tr -d '\r')" != "---" ]; then
+        # Soubor nemá front matter – vytvoříme ho
+        { printf -- '---\ncreated: "%s"\nupdated: "%s"\n---\n\n' "$vytvoreno" "$upraveno"; cat "$soubor"; } > "$soubor.tmp"
+    else
+        awk -v vytvoreno="$vytvoreno" -v upraveno="$upraveno" '
+            { radek = $0; sub(/\r$/, "", radek) }
+            NR == 1 { ve_fm = 1; print; next }
+            ve_fm && radek == "---" {
+                if (!ma_created) print "created: \"" vytvoreno "\""
+                if (!ma_updated) print "updated: \"" upraveno "\""
+                ve_fm = 0; print; next
+            }
+            ve_fm && radek ~ /^created:/ { ma_created = 1; print; next }
+            ve_fm && radek ~ /^updated:/ { ma_updated = 1; print "updated: \"" upraveno "\""; next }
+            { print }
+        ' "$soubor" > "$soubor.tmp"
+    fi
+    if cmp -s "$soubor" "$soubor.tmp"; then rm -f "$soubor.tmp"; else mv "$soubor.tmp" "$soubor"; return 0; fi
+    return 1
+}
+
+je_dokument() {
+    case "$1" in
+        docs/sablony/*) return 1 ;;
+        docs/*.md) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+if [ "${1:-}" = "--vse" ]; then
+    # Ruční režim: všechny dokumenty, updated = datum posledního commitu souboru
+    git ls-files -- 'docs/*.md' | while IFS= read -r soubor; do
+        je_dokument "$soubor" || continue
+        posledni=$(git log -1 --format=%as -- "$soubor")
+        doplnit_data "$soubor" "${posledni:-$dnes}" && echo "doplněno: $soubor" || true
+    done
+    exit 0
+fi
+
+# Režim pre-commit: jen soubory přidané nebo změněné v tomto commitu
+git diff --cached --name-only --diff-filter=AM -- 'docs/*.md' | while IFS= read -r soubor; do
+    je_dokument "$soubor" || continue
+    if ! git diff --quiet -- "$soubor"; then
+        # Soubor má i neuložené (nestagované) změny – nechceme je omylem přidat do commitu
+        echo "pre-commit: $soubor má nestagované změny, data ve front matter nedoplňuji." >&2
+        continue
+    fi
+    if doplnit_data "$soubor" "$dnes"; then
+        git add -- "$soubor"
+    fi
+done

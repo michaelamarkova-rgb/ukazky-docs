@@ -4,6 +4,8 @@ description: Pravidla pro strukturu, názvy, psaní, odkazy, obrázky a review d
 owner: tym-dokumentace
 last_reviewed: 2026-11-25
 tags: [pravidla]
+created: "2026-12-01"
+updated: "2026-12-03"
 ---
 
 # Jak přispívat do dokumentace
@@ -65,6 +67,15 @@ tags: [prava, role]
 | `owner` | Kdo stránku hlídá a koho přizvat do review |
 | `last_reviewed` | Kdy byl obsah naposledy ověřen proti aplikaci |
 | `tags` | Štítky pro hledání a filtrování |
+| `created` | Datum vytvoření stránky – **doplní se automaticky** při prvním commitu |
+| `updated` | Datum poslední úpravy – **přepíše se automaticky** při každém commitu |
+
+`created` a `updated` ručně nepište: doplňuje je git hook `.githooks/pre-commit`
+a web je zobrazí pod obsahem každé stránky.
+Hook se v naklonovaném repozitáři zapíná jednou příkazem `git config core.hooksPath .githooks`.
+Úpravy přes webový editor GitHubu (tlačítko „Upravit“) hook nespustí – data se doplní při příští úpravě v repozitáři.
+
+`updated` říká, kdy se soubor naposledy změnil, `last_reviewed` kdy někdo ověřil, že obsah odpovídá aplikaci.
 
 ## Jak psát
 

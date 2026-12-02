@@ -4,6 +4,8 @@ description: Dokumentaci přesouváme z Confluence do Markdownu vedle kódu
 owner: tym-dokumentace
 last_reviewed: 2026-11-25
 tags: [adr]
+created: "2026-12-01"
+updated: "2026-12-03"
 ---
 
 # 0001: Dokumentace v Markdownu v repozitáři

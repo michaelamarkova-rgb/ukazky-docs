@@ -4,6 +4,8 @@ description: Nadpisy, zvýraznění, seznamy, odkazy, obrázky, kód, tabulky a 
 owner: tym-dokumentace
 last_reviewed: 2026-11-25
 tags: [ukazky, syntaxe]
+created: "2026-12-01"
+updated: "2026-12-03"
 ---
 
 # Základy Markdownu

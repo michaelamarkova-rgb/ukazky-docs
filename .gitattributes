@@ -1,0 +1,2 @@
+# Hook musí mít konce řádků LF, jinak ho bash (i na Windows) nespustí
+.githooks/* text eol=lf
