@@ -58,7 +58,7 @@ Zbytek doplní rozšíření – VS Code je nabídne sám, protože jsou v `.vsc
 
 Hodí se do checklistů v runboocích a do popisu pull requestu.
 
-## Poznámky pod čarou
+## Poznámky pod čarouu
 
 ```markdown
 Export běží asynchronně[^fronta] a výsledek přijde e-mailem[^email].
