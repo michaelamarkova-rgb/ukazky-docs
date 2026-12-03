@@ -15,18 +15,26 @@ U každé ukázky je nejdřív zdroj a pod ním výsledek.
 
 ## Obsah
 
-- [Nadpisy](#nadpisy)
-- [Zvýraznění textu](#zvýraznění-textu)
-- [Odstavce a zalomení řádků](#odstavce-a-zalomení-řádků)
-- [Seznamy](#seznamy)
-- [Odkazy](#odkazy)
-- [Obrázky](#obrázky)
-- [Kód](#kód)
-- [Tabulky](#tabulky)
-- [Citace a oddělovač](#citace-a-oddělovač)
-- [Escapování](#escapování)
+- [Základy Markdownu](#základy-markdownu)
+    - [Obsah](#obsah)
+    - [Nadpisyyyyy](#nadpisyyyyy)
+    - [Zvýraznění textu](#zvýraznění-textu)
+    - [Odstavce a zalomení řádků](#odstavce-a-zalomení-řádků)
+    - [Seznamy](#seznamy)
+        - [Odrážky a vnořování](#odrážky-a-vnořování)
+        - [Číslované seznamy](#číslované-seznamy)
+        - [Více odstavců nebo kód v položce](#více-odstavců-nebo-kód-v-položce)
+    - [Odkazy](#odkazy)
+    - [Obrázky](#obrázky)
+    - [Kód](#kód)
+        - [Kód v řádku](#kód-v-řádku)
+        - [Blok kódu](#blok-kódu)
+        - [Změny v kódu (diff)](#změny-v-kódu-diff)
+    - [Tabulky](#tabulky)
+    - [Citace a oddělovač](#citace-a-oddělovač)
+    - [Escapování](#escapování)
 
-## Nadpisy
+## Nadpisyyyyy
 
 ```markdown
 # Nadpis 1. úrovně – jen jeden na soubor, název dokumentu

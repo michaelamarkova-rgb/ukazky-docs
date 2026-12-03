@@ -30,14 +30,17 @@ Zbytek doplní rozšíření – VS Code je nabídne sám, protože jsou v `.vsc
 
 ## Obsah
 
-- [Seznamy úkolů](#seznamy-úkolů)
-- [Poznámky pod čarou](#poznámky-pod-čarou)
-- [Rozbalovací sekce](#rozbalovací-sekce)
-- [Upozornění](#upozornění)
-- [Kotvy a obsah stránky](#kotvy-a-obsah-stránky)
-- [HTML s mírou](#html-s-mírou)
-- [Emoji](#emoji)
-- [Komentáře, které se nezobrazí](#komentáře-které-se-nezobrazí)
+- [Pokročilé funkce Markdownu](#pokročilé-funkce-markdownu)
+    - [Co vykreslí VS Code](#co-vykreslí-vs-code)
+    - [Obsah](#obsah)
+    - [Seznamy úkolů](#seznamy-úkolů)
+    - [Poznámky pod čarou](#poznámky-pod-čarou)
+    - [Rozbalovací sekce](#rozbalovací-sekce)
+    - [Upozornění](#upozornění)
+    - [Kotvy a obsah stránky](#kotvy-a-obsah-stránky)
+    - [HTML s mírou](#html-s-mírou)
+    - [Emoji](#emoji)
+    - [Komentáře, které se nezobrazí](#komentáře-které-se-nezobrazí)
 
 ## Seznamy úkolů
 
